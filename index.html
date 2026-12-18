@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>توازن | رفيقك لتطوير الذات</title>
-    <!-- Tailwind CSS -->
+    <title>توازن | اضبط لسانك ووقتك يوم بيوم</title>
+    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -18,27 +18,19 @@
                 extend: {
                     fontFamily: {
                         cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        slate: {
-                            950: '#0a0f1d',
-                            900: '#0f172a',
-                            850: '#162033',
-                            800: '#1e293b',
-                        }
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #0f172a;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+            background-color: #0b1120;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.10) 0px, transparent 45%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.12) 0px, transparent 45%);
             background-attachment: fixed;
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
@@ -53,175 +45,178 @@
         }
 
         .btn-press {
-            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, box-shadow 0.2s;
+            transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
         .btn-press:active {
             transform: scale(0.96);
         }
 
-        /* Timer SVG Ring transition */
+        /* Timer SVG ring smooth transition */
         .progress-ring__circle {
-            transition: stroke-dashoffset 0.8s linear;
+            transition: stroke-dashoffset 0.7s linear;
             transform: rotate(-90deg);
             transform-origin: 50% 50%;
         }
 
-        /* Custom Checkbox Animation */
-        .custom-checkbox input:checked + div {
+        /* Custom checkbox tick animation */
+        .custom-checkbox input:checked + .checkbox-box {
             background-color: #10b981;
             border-color: #10b981;
         }
-        .custom-checkbox input:checked + div svg {
+        .custom-checkbox input:checked + .checkbox-box svg {
             stroke-dashoffset: 0;
         }
-        .custom-checkbox svg {
+        .custom-checkbox .checkbox-box svg {
             stroke-dasharray: 24;
             stroke-dashoffset: 24;
-            transition: stroke-dashoffset 0.25s ease-in-out;
+            transition: stroke-dashoffset 0.22s ease-in-out;
         }
 
         @keyframes popIn {
-            0% { transform: scale(0.92); opacity: 0; }
+            0% { transform: scale(0.94); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
         .animate-pop {
-            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between px-4 py-6 sm:py-10">
 
-    <div class="max-w-4xl w-full mx-auto space-y-6">
-        
+    <div class="max-w-5xl w-full mx-auto space-y-6">
+
         <!-- Header -->
-        <header class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <header class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-4">
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-                    <!-- Balance Scale Icon -->
+                    <!-- Balance Icon -->
                     <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
                     </svg>
                 </div>
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-l from-white to-slate-300 bg-clip-text text-transparent">توازن</h1>
-                    <p class="text-xs sm:text-sm text-slate-400 font-medium">خطوة صغيرة كل يوم بتفرق كتير.. إنت قدّها يا بطل ✨</p>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">اضبط لسانك ووقتك يوم بيوم</p>
                 </div>
             </div>
-            
-            <div class="flex items-center gap-2 self-start sm:self-center bg-slate-900/60 border border-slate-700/60 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-indigo-300">
-                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-                </svg>
-                <span id="current-date">--</span>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-700/60 px-3.5 py-2 rounded-2xl text-xs font-semibold text-indigo-300">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                    </svg>
+                    <span id="current-date">--</span>
+                </div>
+
+                <button id="btn-open-reset-modal" type="button" class="btn-press px-4 py-2 rounded-2xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-bold cursor-pointer">
+                    إعادة ضبط بيانات اليوم
+                </button>
             </div>
         </header>
 
-        <!-- Two Main Habit Trackers Grid -->
+        <!-- Main Grid: Card 1 & Card 2 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <!-- Card 1: Clean Speech Tracker -->
+
+            <!-- Card 1: Clean Tongue Tracker -->
             <section class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-6 relative overflow-hidden">
-                <!-- Subtle decorative glow -->
                 <div class="absolute -top-12 -left-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
-                
-                <div>
-                    <div class="flex items-center justify-between mb-5">
+
+                <div class="space-y-5">
+                    <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-3">
-                            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                                 </svg>
                             </span>
                             <div>
-                                <h2 class="text-lg font-bold text-white">اللسان النظيف</h2>
-                                <p class="text-xs text-slate-400">تحكّم في كلامك مع صحابك</p>
+                                <h2 class="text-lg font-bold text-white">عداد اللسان النظيف</h2>
+                                <p class="text-xs text-slate-400">كل مرة تمسك لسانك، انت بتكسب نفسك</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold">
-                            🔥 سلسلة <span id="streak-days">0</span> يوم
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold shrink-0">
+                            🔥 <span id="streak-days">1</span> أيام صمود
                         </span>
                     </div>
 
                     <!-- Stats Grid -->
-                    <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div class="grid grid-cols-2 gap-3">
                         <div class="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-4 text-center">
-                            <p class="text-xs text-slate-400 mb-1">مقاومة اليوم</p>
-                            <p id="resist-count" class="text-3xl font-extrabold text-emerald-400">0</p>
-                            <p class="text-[11px] text-emerald-500/80 mt-0.5">مسكت نفسي</p>
+                            <p class="text-xs text-slate-400 mb-1">مقاومات اليوم</p>
+                            <p id="resist-count" class="text-3xl font-extrabold text-emerald-400 tabular-nums">0</p>
+                            <p class="text-[11px] text-emerald-500/80 mt-0.5">عاش يا بطل 💪</p>
                         </div>
                         <div class="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-4 text-center">
                             <p class="text-xs text-slate-400 mb-1">زلات اليوم</p>
-                            <p id="slip-count" class="text-3xl font-extrabold text-amber-400">0</p>
-                            <p class="text-[11px] text-amber-500/80 mt-0.5">عدّت مني</p>
+                            <p id="slip-count" class="text-3xl font-extrabold text-red-400 tabular-nums">0</p>
+                            <p class="text-[11px] text-red-400/80 mt-0.5">ممكن نعوّضها</p>
                         </div>
                     </div>
 
-                    <!-- Quick Alternative Phrase Box -->
-                    <div class="bg-indigo-500/10 border border-indigo-500/20 rounded-2xl p-3.5 mb-5 flex items-center justify-between gap-3">
+                    <!-- Funny/Polite Alternative Phrase Box -->
+                    <div class="bg-indigo-500/10 border border-indigo-500/25 rounded-2xl p-4 flex items-center justify-between gap-3">
                         <div class="flex-1 min-w-0">
                             <span class="text-[11px] font-bold text-indigo-400 block mb-0.5">بديل شيك لو اتعصبت:</span>
-                            <p id="alternative-phrase" class="text-sm font-semibold text-slate-100 truncate">اضغط على الزرار وهقولك كلمة رايقة</p>
+                            <p id="alternative-phrase" class="text-sm font-semibold text-slate-100 transition-opacity duration-200">اضغط على "بديل شيك" وشوف رد رايق</p>
                         </div>
-                        <button id="btn-alternative" class="btn-press shrink-0 px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold shadow-md shadow-indigo-500/20 cursor-pointer">
+                        <button id="btn-alternative" type="button" class="btn-press shrink-0 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold shadow-md shadow-indigo-500/20 cursor-pointer">
                             بديل شيك 🎲
                         </button>
                     </div>
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button id="btn-resist" class="btn-press w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer">
-                        <span>عدّت على خير (مقاومة)</span>
-                        <span>💪</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button id="btn-resist" type="button" class="btn-press w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 cursor-pointer">
+                        قاومت نفسي (+1)
                     </button>
-                    <button id="btn-slip" class="btn-press w-full py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-amber-500/20 border border-amber-500/40 text-amber-400 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
-                        <span>غلطت المرة دي</span>
-                        <span>😅</span>
+                    <button id="btn-slip" type="button" class="btn-press w-full py-3.5 px-4 rounded-2xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 font-bold text-sm cursor-pointer">
+                        فلتت مني (-1)
                     </button>
                 </div>
             </section>
 
-            <!-- Card 2: Phone Balance & Focus Timer -->
+            <!-- Card 2: Custom Focus Timer -->
             <section class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 relative overflow-hidden">
                 <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </span>
                         <div>
-                            <h2 class="text-lg font-bold text-white">توازن التليفون</h2>
-                            <p class="text-xs text-slate-400">سيب الموبايل وركّز في دنيتك</p>
+                            <h2 class="text-lg font-bold text-white">مؤقت التركيز المخصص</h2>
+                            <p class="text-xs text-slate-400">سيب الموبايل وركّز في اللي يهمك</p>
                         </div>
                     </div>
-                    <div class="text-left">
-                        <span class="text-[11px] text-slate-400 block">بعيد عن الشاشة اليوم</span>
+                    <div class="text-left shrink-0">
+                        <span class="text-[11px] text-slate-400 block">إجمالي دقائق التركيز اليوم</span>
                         <span class="text-sm font-extrabold text-indigo-400"><span id="total-minutes">0</span> دقيقة</span>
                     </div>
                 </div>
 
                 <!-- Presets -->
-                <div class="flex items-center justify-center gap-2 bg-slate-900/50 p-1.5 rounded-2xl border border-slate-700/40">
-                    <button data-mins="15" class="preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">15 دقيقة</button>
-                    <button data-mins="25" class="preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-500 text-white shadow cursor-pointer">25 دقيقة</button>
-                    <button data-mins="45" class="preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">45 دقيقة</button>
+                <div class="flex items-center gap-2 bg-slate-900/55 p-1.5 rounded-2xl border border-slate-700/40">
+                    <button type="button" data-mins="15" class="preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">15 دقيقة</button>
+                    <button type="button" data-mins="25" class="preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-500 text-white shadow cursor-pointer">25 دقيقة</button>
+                    <button type="button" data-mins="45" class="preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">45 دقيقة</button>
                 </div>
 
                 <!-- Custom Minutes Input -->
                 <div class="flex items-center gap-2">
-                    <input id="custom-mins-input" type="number" min="1" max="180" placeholder="دقائق مخصصة (1 - 180)" class="flex-1 bg-slate-900/70 border border-slate-700/60 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition-all">
-                    <button id="btn-set-custom-mins" class="btn-press shrink-0 px-4 py-2 rounded-xl bg-slate-800 hover:bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 font-bold text-xs sm:text-sm cursor-pointer">
-                        ضبط الوقت
+                    <input id="custom-mins-input" type="number" min="1" max="180" placeholder="وقت مخصص بالدقائق (1 - 180)" class="flex-1 bg-slate-900/70 border border-slate-700/60 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition-all">
+                    <button id="btn-set-custom-mins" type="button" class="btn-press shrink-0 px-4 py-2 rounded-xl bg-slate-800 hover:bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 font-bold text-xs sm:text-sm cursor-pointer">
+                        ضبط
                     </button>
                 </div>
 
-                <!-- Timer Visual Ring -->
-                <div class="relative flex items-center justify-center py-2">
+                <!-- Circular SVG Progress Ring -->
+                <div class="relative flex items-center justify-center py-1">
                     <svg class="w-44 h-44" viewBox="0 0 160 160">
-                        <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(148, 163, 184, 0.12)" stroke-width="10" />
+                        <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(148, 163, 184, 0.14)" stroke-width="10" />
                         <circle id="timer-ring" class="progress-ring__circle" cx="80" cy="80" r="70" fill="none" stroke="url(#timerGradient)" stroke-width="10" stroke-linecap="round" stroke-dasharray="439.82" stroke-dashoffset="0" />
                         <defs>
                             <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -238,33 +233,33 @@
 
                 <!-- Timer Controls -->
                 <div class="flex items-center gap-3">
-                    <button id="btn-timer-toggle" class="btn-press flex-1 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 cursor-pointer">
-                        ابدأ التركيز
+                    <button id="btn-timer-toggle" type="button" class="btn-press flex-1 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 cursor-pointer">
+                        ابدأ
                     </button>
-                    <button id="btn-timer-reset" class="btn-press px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-sm cursor-pointer" title="إعادة ضبط المؤقت">
+                    <button id="btn-timer-reset" type="button" class="btn-press px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-sm cursor-pointer">
                         إعادة
                     </button>
                 </div>
             </section>
         </div>
 
-        <!-- Daily Checklist Section -->
+        <!-- Card 3: Dynamic To-Do List -->
         <section class="glass-card rounded-3xl p-6 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <span>قائمة مهامي اليومية</span>
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300" id="checklist-ratio">0 / 0</span>
+                        <span>قائمة المهام</span>
+                        <span id="checklist-ratio" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">0 / 0</span>
                     </h2>
-                    <p class="text-xs text-slate-400">ضيف أي مهمة عايز تنجزها النهاردة أو امسح براحتك</p>
+                    <p class="text-xs text-slate-400">ضيف مهامك اليومية وتابع إنجازك أول بأول</p>
                 </div>
                 <span id="checklist-percent" class="text-sm font-extrabold text-emerald-400">0% مكتمل</span>
             </div>
 
-            <!-- Add Task Input -->
+            <!-- Add Task Row -->
             <div class="flex items-center gap-2">
-                <input id="new-task-input" type="text" placeholder="اكتب مهمة جديدة هنا (مثلاً: أذاكر ساعة بعيد عن الموبايل)..." class="flex-1 bg-slate-900/70 border border-slate-700/60 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all">
-                <button id="btn-add-task" class="btn-press shrink-0 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 cursor-pointer flex items-center gap-1.5">
+                <input id="new-task-input" type="text" placeholder="اكتب مهمة جديدة هنا واضغط إضافة أو Enter..." class="flex-1 bg-slate-900/70 border border-slate-700/60 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all">
+                <button id="btn-add-task" type="button" class="btn-press shrink-0 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 cursor-pointer flex items-center gap-1.5">
                     <span>إضافة</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -277,386 +272,543 @@
                 <div id="checklist-bar" class="h-full bg-gradient-to-l from-emerald-400 to-indigo-500 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
             </div>
 
-            <!-- Checklist Items -->
+            <!-- Task List Container -->
             <div id="checklist-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Populated by JavaScript -->
+                <!-- Tasks rendered dynamically -->
             </div>
         </section>
 
         <!-- Footer -->
-        <footer class="flex flex-col sm:flex-row items-center justify-between gap-3 px-2 pt-2 text-xs text-slate-500">
-            <p>كل البيانات بتتحفظ تلقائياً على جهازك فقط. 🔒</p>
-            <button id="btn-reset-all" class="hover:text-amber-400 transition-colors underline underline-offset-4 cursor-pointer">
-                إعادة ضبط بيانات اليوم
-            </button>
+        <footer class="text-center text-xs text-slate-500 pt-2">
+            كل بياناتك محفوظة تلقائياً على جهازك فقط. 🔒
         </footer>
     </div>
 
-    <!-- Custom Gentle Modal (Replaces alert / confirm) -->
-    <div id="modal-overlay" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div id="modal-box" class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4 animate-pop border border-slate-600/50">
-            <h3 id="modal-title" class="text-lg font-extrabold text-white"></h3>
-            <p id="modal-message" class="text-sm text-slate-300 leading-relaxed"></p>
-            <div id="modal-actions" class="flex items-center justify-end gap-2 pt-2">
-                <!-- Buttons injected dynamically -->
+    <!-- In-App Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4 animate-pop border border-slate-600/50">
+            <h3 class="text-lg font-extrabold text-white">إعادة ضبط بيانات اليوم</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                هل أنت متأكد إنك عايز تصفّر عدادات اليوم (المقاومات، الزلات، ودقائق التركيز) وتعيد تحديد المهام؟
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="btn-cancel-reset" type="button" class="btn-press px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold cursor-pointer">
+                    إلغاء
+                </button>
+                <button id="btn-confirm-reset" type="button" class="btn-press px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-white text-sm font-bold cursor-pointer">
+                    تأكيد الإعادة
+                </button>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-800 border border-emerald-500/40 text-white text-sm font-bold shadow-2xl items-center gap-2 animate-pop">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-800 border border-emerald-500/40 text-white text-sm font-bold shadow-2xl items-center gap-2 animate-pop whitespace-nowrap max-w-[92vw] truncate">
         <span id="toast-text"></span>
     </div>
 
     <script>
-        // ============================================================
-        // 1. State & Constants
-        // ============================================================
-        const STORAGE_KEY = 'tawazun_app_state_v2';
+        document.addEventListener('DOMContentLoaded', () => {
+            // ============================================================
+            // 1. Constants & Initial State
+            // ============================================================
+            const STORAGE_KEY = 'tawazun_app_clean_v1';
+            const RING_CIRCUMFERENCE = 2 * Math.PI * 70; // ~439.82
 
-        const DEFAULT_TASKS = [
-            { id: 't1', text: 'أمسك لساني مع صحابي', completed: false },
-            { id: 't2', text: 'أسيب التليفون ساعة كاملة', completed: false },
-            { id: 't3', text: 'أعمل حاجة مفيدة النهاردة', completed: false }
-        ];
+            const ALTERNATIVE_PHRASES = [
+                'يا ساتر يا رب! 😅',
+                'اللهم طوّلك يا روح 🧘‍♂️',
+                'يا عمنا كبّر دماغك!',
+                'ربنا يهدينا ويهديك يا صاحبي',
+                'إيه الهزار التقيل ده بس! 😂',
+                'على الهادي يا زبادي!',
+                'حصل خير.. فداك الدنيا',
+                'طب إهدى كده وصلي ع النبي',
+                'مش ممكن يا جدعان، ده فيلم!',
+                'يا خفة دمك وأنت ساكت 😂'
+            ];
 
-        const ALTERNATIVE_PHRASES = [
-            'يا ساتر يا رب! 😅',
-            'اللهم طوّلك يا روح 🧘‍♂️',
-            'يا عمنا كبّر دماغك!',
-            'ربنا يهدينا ويهديك يا صاحبي',
-            'إيه الهزار التقيل ده بس! 😂',
-            'على الهادي يا زبادي!',
-            'حصل خير.. فداك الدنيا',
-            'طب إهدى كده وصلي ع النبي',
-            'مش ممكن يا جدعان، ده فيلم!',
-            'يا خفة دمك وأنت ساكت 😂'
-        ];
+            const STARTER_TASKS = [
+                { id: 'starter_1', text: 'أمسك لساني مع صحابي النهاردة', completed: false },
+                { id: 'starter_2', text: 'أخلص جلسة تركيز واحدة بعيد عن الموبايل', completed: false },
+                { id: 'starter_3', text: 'أعمل حاجة مفيدة لنفسي', completed: false }
+            ];
 
-        const DEFAULT_STATE = {
-            lastDate: new Date().toDateString(),
-            streakDays: 1,
-            resistToday: 0,
-            slipsToday: 0,
-            totalMinutesOffScreen: 0,
-            tasks: DEFAULT_TASKS.map(t => ({ ...t }))
-        };
+            function createDefaultState() {
+                return {
+                    lastDate: new Date().toDateString(),
+                    streakDays: 1,
+                    resistToday: 0,
+                    slipsToday: 0,
+                    totalMinutesOffScreen: 0,
+                    tasks: STARTER_TASKS.map(t => ({ ...t }))
+                };
+            }
 
-        let state = loadState();
+            // ============================================================
+            // 2. Safe LocalStorage Helpers
+            // ============================================================
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return createDefaultState();
 
-        // Timer variables
-        const RING_CIRCUMFERENCE = 2 * Math.PI * 70; // 439.82
-        let selectedMinutes = 25;
-        let timeLeftSeconds = selectedMinutes * 60;
-        let timerInterval = null;
-        let isTimerRunning = false;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') return createDefaultState();
 
-        // ============================================================
-        // 2. LocalStorage & Daily Reset Logic
-        // ============================================================
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return structuredClone(DEFAULT_STATE);
-                const parsed = JSON.parse(raw);
+                    const tasks = Array.isArray(parsed.tasks) ? parsed.tasks : STARTER_TASKS.map(t => ({ ...t }));
+                    const today = new Date().toDateString();
 
-                // Ensure tasks array exists
-                const savedTasks = Array.isArray(parsed.tasks) ? parsed.tasks : DEFAULT_TASKS.map(t => ({ ...t }));
+                    // Auto daily rollover while keeping streak & tasks
+                    if (parsed.lastDate !== today) {
+                        const prevSlips = Number(parsed.slipsToday) || 0;
+                        const prevStreak = Number(parsed.streakDays) || 0;
+                        const rolled = {
+                            lastDate: today,
+                            streakDays: prevSlips === 0 ? prevStreak + 1 : 0,
+                            resistToday: 0,
+                            slipsToday: 0,
+                            totalMinutesOffScreen: 0,
+                            tasks: tasks.map(t => ({ ...t, completed: false }))
+                        };
+                        saveState(rolled);
+                        return rolled;
+                    }
 
-                // Check if a new day has started
-                const today = new Date().toDateString();
-                if (parsed.lastDate !== today) {
-                    const nextStreak = parsed.slipsToday === 0 ? (parsed.streakDays || 0) + 1 : 0;
-                    const fresh = {
-                        ...DEFAULT_STATE,
+                    return {
                         lastDate: today,
-                        streakDays: nextStreak,
-                        tasks: savedTasks.map(t => ({ ...t, completed: false }))
+                        streakDays: Math.max(0, Number(parsed.streakDays) || 0),
+                        resistToday: Math.max(0, Number(parsed.resistToday) || 0),
+                        slipsToday: Math.max(0, Number(parsed.slipsToday) || 0),
+                        totalMinutesOffScreen: Math.max(0, Number(parsed.totalMinutesOffScreen) || 0),
+                        tasks: tasks.filter(t => t && typeof t.text === 'string').map(t => ({
+                            id: String(t.id || ('t_' + Date.now())),
+                            text: t.text,
+                            completed: Boolean(t.completed)
+                        }))
                     };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-                    return fresh;
+                } catch (err) {
+                    return createDefaultState();
                 }
-                return { ...DEFAULT_STATE, ...parsed, tasks: savedTasks };
-            } catch (e) {
-                return structuredClone(DEFAULT_STATE);
             }
-        }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.error('Failed to save state:', e);
+            function saveState(nextState) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+                } catch (err) {
+                    // Ignore storage errors safely (e.g., private browsing quota)
+                }
             }
-        }
 
-        // ============================================================
-        // 3. UI Rendering Functions
-        // ============================================================
-        function renderDate() {
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('current-date').textContent = new Date().toLocaleDateString('ar-EG', options);
-        }
+            let state = loadState();
+            let phraseIndex = -1;
 
-        function renderStats() {
-            document.getElementById('streak-days').textContent = state.streakDays;
-            document.getElementById('resist-count').textContent = state.resistToday;
-            document.getElementById('slip-count').textContent = state.slipsToday;
-            document.getElementById('total-minutes').textContent = state.totalMinutesOffScreen;
-        }
+            // Timer runtime variables
+            let selectedMinutes = 25;
+            let timeLeftSeconds = selectedMinutes * 60;
+            let timerInterval = null;
+            let isTimerRunning = false;
 
-        function renderChecklist() {
-            const container = document.getElementById('checklist-container');
-            container.innerHTML = '';
+            // Toast helper
+            let toastTimeout = null;
+            function showToast(message) {
+                const toastEl = document.getElementById('toast');
+                const toastText = document.getElementById('toast-text');
+                if (!toastEl || !toastText) return;
 
-            const tasks = state.tasks || [];
-            let completedCount = 0;
+                toastText.textContent = message;
+                toastEl.classList.remove('hidden');
+                toastEl.classList.add('flex');
 
-            if (tasks.length === 0) {
-                container.innerHTML = `
-                    <div class="sm:col-span-2 text-center py-6 text-slate-500 text-sm bg-slate-900/30 rounded-2xl border border-dashed border-slate-700/60">
-                        مفيش مهام لسه.. ضيف أول مهمة ليك فوق! ✍️
-                    </div>
-                `;
-            } else {
-                tasks.forEach(task => {
-                    if (task.completed) completedCount++;
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.add('hidden');
+                    toastEl.classList.remove('flex');
+                }, 2600);
+            }
 
-                    const row = document.createElement('div');
-                    row.className = `flex items-center justify-between gap-2 p-3.5 rounded-2xl border transition-all animate-pop ${
-                        task.completed 
-                        ? 'bg-emerald-500/10 border-emerald-500/30 text-white' 
-                        : 'bg-slate-900/50 border-slate-700/50 text-slate-300 hover:border-slate-500'
-                    }`;
+            // Safe HTML escaping
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, ch => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[ch]);
+            }
 
-                    const label = document.createElement('label');
-                    label.className = 'custom-checkbox flex items-center gap-3 flex-1 min-w-0 cursor-pointer select-none';
-                    label.innerHTML = `
-                        <input type="checkbox" class="sr-only" ${task.completed ? 'checked' : ''}>
-                        <div class="w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center shrink-0 transition-colors">
+            // ============================================================
+            // 3. DOM References
+            // ============================================================
+            const currentDateEl = document.getElementById('current-date');
+            const streakDaysEl = document.getElementById('streak-days');
+            const resistCountEl = document.getElementById('resist-count');
+            const slipCountEl = document.getElementById('slip-count');
+            const totalMinutesEl = document.getElementById('total-minutes');
+
+            const alternativePhraseEl = document.getElementById('alternative-phrase');
+            const btnAlternative = document.getElementById('btn-alternative');
+            const btnResist = document.getElementById('btn-resist');
+            const btnSlip = document.getElementById('btn-slip');
+
+            const timerRingEl = document.getElementById('timer-ring');
+            const timerDisplayEl = document.getElementById('timer-display');
+            const timerStatusEl = document.getElementById('timer-status');
+            const btnTimerToggle = document.getElementById('btn-timer-toggle');
+            const btnTimerReset = document.getElementById('btn-timer-reset');
+            const customMinsInput = document.getElementById('custom-mins-input');
+            const btnSetCustomMins = document.getElementById('btn-set-custom-mins');
+            const presetButtons = document.querySelectorAll('.preset-btn');
+
+            const newTaskInput = document.getElementById('new-task-input');
+            const btnAddTask = document.getElementById('btn-add-task');
+            const checklistContainer = document.getElementById('checklist-container');
+            const checklistRatioEl = document.getElementById('checklist-ratio');
+            const checklistPercentEl = document.getElementById('checklist-percent');
+            const checklistBarEl = document.getElementById('checklist-bar');
+
+            const btnOpenResetModal = document.getElementById('btn-open-reset-modal');
+            const resetModal = document.getElementById('reset-modal');
+            const btnCancelReset = document.getElementById('btn-cancel-reset');
+            const btnConfirmReset = document.getElementById('btn-confirm-reset');
+
+            // ============================================================
+            // 4. Render Functions
+            // ============================================================
+            function renderDate() {
+                try {
+                    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                    currentDateEl.textContent = new Date().toLocaleDateString('ar-EG', options);
+                } catch (err) {
+                    currentDateEl.textContent = new Date().toDateString();
+                }
+            }
+
+            function renderStats() {
+                streakDaysEl.textContent = String(state.streakDays);
+                resistCountEl.textContent = String(state.resistToday);
+                slipCountEl.textContent = String(state.slipsToday);
+                totalMinutesEl.textContent = String(state.totalMinutesOffScreen);
+            }
+
+            function renderChecklist() {
+                checklistContainer.innerHTML = '';
+                const tasks = state.tasks || [];
+                let completedCount = 0;
+
+                if (tasks.length === 0) {
+                    const emptyState = document.createElement('div');
+                    emptyState.className = 'sm:col-span-2 text-center py-6 text-slate-400 text-sm bg-slate-900/35 rounded-2xl border border-dashed border-slate-700/60';
+                    emptyState.textContent = 'مفيش مهام لسه.. ضيف أول مهمة ليك فوق! ✍️';
+                    checklistContainer.appendChild(emptyState);
+                } else {
+                    tasks.forEach(task => {
+                        if (task.completed) completedCount++;
+
+                        const row = document.createElement('div');
+                        row.className = `flex items-center justify-between gap-2 p-3.5 rounded-2xl border transition-all animate-pop ${
+                            task.completed
+                                ? 'bg-emerald-500/10 border-emerald-500/30 text-white'
+                                : 'bg-slate-900/55 border-slate-700/50 text-slate-200 hover:border-slate-500'
+                        }`;
+
+                        const label = document.createElement('label');
+                        label.className = 'custom-checkbox flex items-center gap-3 flex-1 min-w-0 cursor-pointer select-none';
+
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.className = 'sr-only';
+                        checkbox.checked = task.completed;
+
+                        const box = document.createElement('span');
+                        box.className = 'checkbox-box w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center shrink-0 transition-colors';
+                        box.innerHTML = `
                             <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                             </svg>
-                        </div>
-                        <span class="text-sm font-semibold truncate ${task.completed ? 'line-through text-emerald-300/80' : ''}">${escapeHtml(task.text)}</span>
-                    `;
+                        `;
 
-                    label.querySelector('input').addEventListener('change', (e) => {
-                        task.completed = e.target.checked;
-                        saveState();
-                        renderChecklist();
-                        if (e.target.checked && tasks.length > 0 && tasks.every(t => t.completed)) {
-                            showToast('عاش يا وحش! خلّصت كل مهامك النهاردة 🎉');
-                        }
+                        const textSpan = document.createElement('span');
+                        textSpan.className = `text-sm font-semibold truncate ${task.completed ? 'line-through text-emerald-300/80' : ''}`;
+                        textSpan.innerHTML = escapeHtml(task.text);
+
+                        checkbox.addEventListener('change', () => {
+                            task.completed = checkbox.checked;
+                            saveState(state);
+                            renderChecklist();
+                            if (checkbox.checked && tasks.length > 0 && tasks.every(t => t.completed)) {
+                                showToast('عاش يا وحش! خلّصت كل مهامك النهاردة 🎉');
+                            }
+                        });
+
+                        label.appendChild(checkbox);
+                        label.appendChild(box);
+                        label.appendChild(textSpan);
+
+                        const deleteBtn = document.createElement('button');
+                        deleteBtn.type = 'button';
+                        deleteBtn.className = 'btn-press p-2 rounded-xl text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0';
+                        deleteBtn.title = 'حذف المهمة';
+                        deleteBtn.innerHTML = `
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                            </svg>
+                        `;
+                        deleteBtn.addEventListener('click', () => {
+                            state.tasks = state.tasks.filter(t => t.id !== task.id);
+                            saveState(state);
+                            renderChecklist();
+                            showToast('تم حذف المهمة');
+                        });
+
+                        row.appendChild(label);
+                        row.appendChild(deleteBtn);
+                        checklistContainer.appendChild(row);
                     });
-
-                    const delBtn = document.createElement('button');
-                    delBtn.className = 'btn-press p-2 rounded-xl text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0';
-                    delBtn.title = 'حذف المهمة';
-                    delBtn.innerHTML = `
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                        </svg>
-                    `;
-                    delBtn.addEventListener('click', () => {
-                        state.tasks = state.tasks.filter(t => t.id !== task.id);
-                        saveState();
-                        renderChecklist();
-                        showToast('تم حذف المهمة');
-                    });
-
-                    row.appendChild(label);
-                    row.appendChild(delBtn);
-                    container.appendChild(row);
-                });
-            }
-
-            const total = tasks.length;
-            const percent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
-            document.getElementById('checklist-ratio').textContent = `${completedCount} / ${total}`;
-            document.getElementById('checklist-percent').textContent = `${percent}% مكتمل`;
-            document.getElementById('checklist-bar').style.width = `${percent}%`;
-        }
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            })[m]);
-        }
-
-        function addNewTask() {
-            const input = document.getElementById('new-task-input');
-            const text = input.value.trim();
-            if (!text) {
-                showToast('اكتب اسم المهمة الأول يا بطل!');
-                input.focus();
-                return;
-            }
-            const newTask = {
-                id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                text,
-                completed: false
-            };
-            state.tasks.unshift(newTask);
-            input.value = '';
-            saveState();
-            renderChecklist();
-            showToast('تمت إضافة المهمة بنجاح ✅');
-        }
-
-        document.getElementById('btn-add-task').addEventListener('click', addNewTask);
-        document.getElementById('new-task-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') addNewTask();
-        });
-
-                container.appendChild(label);
-            });
-
-            const percent = Math.round((completedCount / CHECKLIST_ITEMS.length) * 100);
-            document.getElementById('checklist-ratio').textContent = `${completedCount} / ${CHECKLIST_ITEMS.length}`;
-            document.getElementById('checklist-percent').textContent = `${percent}% مكتمل`;
-            document.getElementById('checklist-bar').style.width = `${percent}%`;
-        }
-
-        // ============================================================
-        // 6. Focus Timer Logic & Gentle Chime
-        // ============================================================
-        function playGentleChime() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
-
-                [523.25, 659.25, 783.99].forEach((freq, idx) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-                    gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-                    gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.04);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.65);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now + idx * 0.14);
-                    osc.stop(now + idx * 0.14 + 0.7);
-                });
-            } catch (e) {
-                console.warn('Web Audio not available:', e);
-            }
-        }
-
-        function updateTimerDisplay() {
-            const mins = Math.floor(timeLeftSeconds / 60);
-            const secs = timeLeftSeconds % 60;
-            document.getElementById('timer-display').textContent = 
-                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-            const totalSeconds = selectedMinutes * 60;
-            const progress = totalSeconds > 0 ? timeLeftSeconds / totalSeconds : 0;
-            const offset = RING_CIRCUMFERENCE * (1 - progress);
-            document.getElementById('timer-ring').style.strokeDashoffset = offset;
-        }
-
-        function setPreset(minutes) {
-            pauseTimer();
-            selectedMinutes = minutes;
-            timeLeftSeconds = minutes * 60;
-            document.getElementById('timer-status').textContent = 'جاهز تبدأ؟';
-            
-            document.querySelectorAll('.preset-btn').forEach(btn => {
-                if (Number(btn.dataset.mins) === minutes) {
-                    btn.className = 'preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-500 text-white shadow cursor-pointer';
-                } else {
-                    btn.className = 'preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
                 }
+
+                const total = tasks.length;
+                const percent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+                checklistRatioEl.textContent = `${completedCount} / ${total}`;
+                checklistPercentEl.textContent = `${percent}% مكتمل`;
+                checklistBarEl.style.width = `${percent}%`;
+            }
+
+            // ============================================================
+            // 5. Clean Tongue Tracker Events
+            // ============================================================
+            btnResist.addEventListener('click', () => {
+                state.resistToday += 1;
+                saveState(state);
+                renderStats();
+                showToast('ممتاز يا بطل! مسكت نفسك المرة دي 💪');
             });
-            updateTimerDisplay();
-        }
 
-        function startTimer() {
-            if (isTimerRunning) return;
-            isTimerRunning = true;
-            document.getElementById('btn-timer-toggle').textContent = 'إيقاف مؤقت';
-            document.getElementById('btn-timer-toggle').classList.replace('bg-indigo-500', 'bg-amber-500');
-            document.getElementById('btn-timer-toggle').classList.replace('hover:bg-indigo-400', 'hover:bg-amber-400');
-            document.getElementById('btn-timer-toggle').classList.add('text-slate-950');
-            document.getElementById('timer-status').textContent = 'سيب التليفون وركّز 🎯';
+            btnSlip.addEventListener('click', () => {
+                state.slipsToday += 1;
+                saveState(state);
+                renderStats();
+                showToast('ولا يهمك، المرة الجاية هتمسك نفسك أحسن ❤️');
+            });
 
-            timerInterval = setInterval(() => {
-                timeLeftSeconds--;
-                updateTimerDisplay();
+            btnAlternative.addEventListener('click', () => {
+                phraseIndex = (phraseIndex + 1) % ALTERNATIVE_PHRASES.length;
+                alternativePhraseEl.style.opacity = '0';
+                setTimeout(() => {
+                    alternativePhraseEl.textContent = ALTERNATIVE_PHRASES[phraseIndex];
+                    alternativePhraseEl.style.opacity = '1';
+                }, 140);
+            });
 
+            // ============================================================
+            // 6. Focus Timer & Web Audio Soft Chime
+            // ============================================================
+            function playSoftChime() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const now = ctx.currentTime;
+
+                    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.14 + 0.04);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.65);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.7);
+                    });
+                } catch (err) {
+                    // Fail silently if browser blocks audio
+                }
+            }
+
+            function updateTimerUI() {
+                const mins = Math.floor(timeLeftSeconds / 60);
+                const secs = timeLeftSeconds % 60;
+                timerDisplayEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                const totalSeconds = selectedMinutes * 60;
+                const progress = totalSeconds > 0 ? timeLeftSeconds / totalSeconds : 0;
+                const offset = RING_CIRCUMFERENCE * (1 - progress);
+                timerRingEl.style.strokeDashoffset = String(offset);
+            }
+
+            function pauseTimer() {
+                isTimerRunning = false;
+                clearInterval(timerInterval);
+                timerInterval = null;
+
+                btnTimerToggle.textContent = timeLeftSeconds < selectedMinutes * 60 && timeLeftSeconds > 0 ? 'كمّل' : 'ابدأ';
+                btnTimerToggle.classList.remove('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+                btnTimerToggle.classList.add('bg-indigo-500', 'hover:bg-indigo-400', 'text-white');
+
+                if (timeLeftSeconds < selectedMinutes * 60 && timeLeftSeconds > 0) {
+                    timerStatusEl.textContent = 'متوقف مؤقتاً';
+                }
+            }
+
+            function startTimer() {
+                if (isTimerRunning) return;
                 if (timeLeftSeconds <= 0) {
-                    pauseTimer();
-                    playGentleChime();
-                    state.totalMinutesOffScreen += selectedMinutes;
-                    saveState();
-                    renderStats();
                     timeLeftSeconds = selectedMinutes * 60;
-                    updateTimerDisplay();
-                    document.getElementById('timer-status').textContent = 'مبروك! خلّصت الجلسة 🎉';
-                    showToast(`عاش! ضفنا ${selectedMinutes} دقيقة بعيد عن الشاشة`);
                 }
-            }, 1000);
-        }
+                isTimerRunning = true;
 
-        function pauseTimer() {
-            isTimerRunning = false;
-            clearInterval(timerInterval);
-            const btn = document.getElementById('btn-timer-toggle');
-            btn.textContent = timeLeftSeconds < selectedMinutes * 60 ? 'كمّل التركيز' : 'ابدأ التركيز';
-            btn.classList.replace('bg-amber-500', 'bg-indigo-500');
-            btn.classList.replace('hover:bg-amber-400', 'hover:bg-indigo-400');
-            btn.classList.remove('text-slate-950');
-            if (timeLeftSeconds < selectedMinutes * 60 && timeLeftSeconds > 0) {
-                document.getElementById('timer-status').textContent = 'متوقف مؤقتاً';
+                btnTimerToggle.textContent = 'إيقاف مؤقت';
+                btnTimerToggle.classList.remove('bg-indigo-500', 'hover:bg-indigo-400', 'text-white');
+                btnTimerToggle.classList.add('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+                timerStatusEl.textContent = 'سيب الموبايل وركّز 🎯';
+
+                timerInterval = setInterval(() => {
+                    timeLeftSeconds -= 1;
+                    updateTimerUI();
+
+                    if (timeLeftSeconds <= 0) {
+                        pauseTimer();
+                        playSoftChime();
+                        state.totalMinutesOffScreen += selectedMinutes;
+                        saveState(state);
+                        renderStats();
+                        timeLeftSeconds = selectedMinutes * 60;
+                        updateTimerUI();
+                        timerStatusEl.textContent = 'مبروك! خلّصت الجلسة 🎉';
+                        showToast(`عاش! تم إضافة ${selectedMinutes} دقيقة لتركيزك اليوم`);
+                    }
+                }, 1000);
             }
-        }
 
-        document.getElementById('btn-timer-toggle').addEventListener('click', () => {
-            if (isTimerRunning) pauseTimer();
-            else startTimer();
-        });
+            function setTimerMinutes(minutes) {
+                pauseTimer();
+                selectedMinutes = minutes;
+                timeLeftSeconds = minutes * 60;
+                timerStatusEl.textContent = 'جاهز تبدأ؟';
 
-        document.getElementById('btn-timer-reset').addEventListener('click', () => {
-            pauseTimer();
-            timeLeftSeconds = selectedMinutes * 60;
-            document.getElementById('timer-status').textContent = 'جاهز تبدأ؟';
-            updateTimerDisplay();
-        });
+                presetButtons.forEach(btn => {
+                    const isMatch = Number(btn.dataset.mins) === minutes;
+                    btn.className = isMatch
+                        ? 'preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-500 text-white shadow cursor-pointer'
+                        : 'preset-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+                });
 
-        document.querySelectorAll('.preset-btn').forEach(btn => {
-            btn.addEventListener('click', () => setPreset(Number(btn.dataset.mins)));
-        });
-
-        document.getElementById('btn-set-custom-mins').addEventListener('click', () => {
-            const input = document.getElementById('custom-mins-input');
-            const val = Math.floor(Number(input.value));
-            if (!val || val < 1 || val > 180) {
-                showToast('اختار رقم بين 1 و 180 دقيقة!');
-                input.focus();
-                return;
+                updateTimerUI();
             }
-            setPreset(val);
-            showToast(`تم ضبط المؤقت على ${val} دقيقة ⏱️`);
-        });
 
-        document.getElementById('custom-mins-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                document.getElementById('btn-set-custom-mins').click();
+            btnTimerToggle.addEventListener('click', () => {
+                if (isTimerRunning) pauseTimer();
+                else startTimer();
+            });
+
+            btnTimerReset.addEventListener('click', () => {
+                pauseTimer();
+                timeLeftSeconds = selectedMinutes * 60;
+                timerStatusEl.textContent = 'جاهز تبدأ؟';
+                updateTimerUI();
+            });
+
+            presetButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mins = Number(btn.dataset.mins);
+                    if (mins >= 1 && mins <= 180) {
+                        setTimerMinutes(mins);
+                    }
+                });
+            });
+
+            function applyCustomMinutes() {
+                const rawVal = customMinsInput.value.trim();
+                const mins = Math.floor(Number(rawVal));
+                if (!rawVal || Number.isNaN(mins) || mins < 1 || mins > 180) {
+                    showToast('اكتب رقم صحيح بين 1 و 180 دقيقة!');
+                    customMinsInput.focus();
+                    return;
+                }
+                setTimerMinutes(mins);
+                showToast(`تم ضبط المؤقت على ${mins} دقيقة ⏱️`);
             }
-        });
-        });
 
-        // ============================================================
-        // 8. Initialize App
-        // ============================================================
-        window.addEventListener('DOMContentLoaded', () => {
+            btnSetCustomMins.addEventListener('click', applyCustomMinutes);
+            customMinsInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') applyCustomMinutes();
+            });
+
+            // ============================================================
+            // 7. Dynamic To-Do List Events
+            // ============================================================
+            function addTask() {
+                const text = newTaskInput.value.trim();
+                if (!text) {
+                    showToast('اكتب اسم المهمة الأول!');
+                    newTaskInput.focus();
+                    return;
+                }
+
+                state.tasks.unshift({
+                    id: 'task_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    text,
+                    completed: false
+                });
+                newTaskInput.value = '';
+                saveState(state);
+                renderChecklist();
+                showToast('تمت إضافة المهمة ✅');
+            }
+
+            btnAddTask.addEventListener('click', addTask);
+            newTaskInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') addTask();
+            });
+
+            // ============================================================
+            // 8. In-App Confirmation Modal for Reset
+            // ============================================================
+            function openResetModal() {
+                resetModal.classList.remove('hidden');
+                resetModal.classList.add('flex');
+            }
+
+            function closeResetModal() {
+                resetModal.classList.add('hidden');
+                resetModal.classList.remove('flex');
+            }
+
+            btnOpenResetModal.addEventListener('click', openResetModal);
+            btnCancelReset.addEventListener('click', closeResetModal);
+            resetModal.addEventListener('click', (e) => {
+                if (e.target === resetModal) closeResetModal();
+            });
+
+            btnConfirmReset.addEventListener('click', () => {
+                pauseTimer();
+                state.resistToday = 0;
+                state.slipsToday = 0;
+                state.totalMinutesOffScreen = 0;
+                state.tasks = state.tasks.map(t => ({ ...t, completed: false }));
+                saveState(state);
+
+                timeLeftSeconds = selectedMinutes * 60;
+                timerStatusEl.textContent = 'جاهز تبدأ؟';
+
+                renderStats();
+                renderChecklist();
+                updateTimerUI();
+                closeResetModal();
+                showToast('تمت إعادة ضبط بيانات اليوم بنجاح ✨');
+            });
+
+            // ============================================================
+            // 9. Initial Render
+            // ============================================================
             renderDate();
             renderStats();
             renderChecklist();
-            updateTimerDisplay();
+            updateTimerUI();
         });
     </script>
 </body>
